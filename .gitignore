@@ -1,0 +1,17 @@
+# Never commit health data
+*.xml
+!tests/fixtures/*.xml
+*.zip
+*.gpx
+*.csv
+chunks/
+apple_health_export/
+
+# Xcode / macOS
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+.DS_Store
+*.bak-*
+__pycache__/

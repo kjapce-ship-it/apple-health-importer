@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Census/split tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m unittest discover -s tests -v
+
+  no-health-data:
+    name: No health data or team ID committed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Only the synthetic fixture may be XML; no archives
+        run: |
+          bad=$(git ls-files | grep -Ei '\.(xml|zip|gpx|csv)$' | grep -v '^tests/fixtures/' || true)
+          if [ -n "$bad" ]; then echo "::error::health-data-like files committed:"; echo "$bad"; exit 1; fi
+      - name: Team ID must stay empty
+        run: |
+          if grep -E 'DEVELOPMENT_TEAM = [A-Z0-9]{10};' HealthImporter.xcodeproj/project.pbxproj; then
+            echo "::error::Clear DEVELOPMENT_TEAM before committing"; exit 1; fi
+
+  ios-build:
+    name: Unsigned iOS build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - run: >
+          xcodebuild -project HealthImporter.xcodeproj -scheme HealthImporter
+          -destination 'generic/platform=iOS' -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO build

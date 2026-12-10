@@ -1,0 +1,10 @@
+name: Idea / improvement · 建议
+description: A new type, unit or workflow to support, or a doc improvement. 新类型、新单位、新流程或文档改进
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What and why · 想要什么、为什么
+    validations:
+      required: true
