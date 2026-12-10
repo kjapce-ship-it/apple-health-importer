@@ -13,7 +13,7 @@ jobs:
     name: Census/split tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
@@ -23,7 +23,7 @@ jobs:
     name: No health data or team ID committed
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Only the synthetic fixture may be XML; no archives
         run: |
           bad=$(git ls-files | grep -Ei '\.(xml|zip|gpx|csv)$' | grep -v '^tests/fixtures/' || true)
@@ -37,7 +37,7 @@ jobs:
     name: Unsigned iOS build
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: xcodebuild -version
       - run: >
           xcodebuild -project HealthImporter.xcodeproj -scheme HealthImporter
